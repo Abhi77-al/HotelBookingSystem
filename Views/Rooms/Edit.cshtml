@@ -1,0 +1,71 @@
+﻿@model HotelBookingSystem.Models.Room
+
+@{
+    ViewData["Title"] = "Edit Room";
+}
+
+<div class="container mt-4">
+    <h2>Edit Room</h2>
+
+    <form asp-action="Edit" method="post">
+
+        @Html.AntiForgeryToken()
+
+        <input type="hidden" asp-for="RoomId" />
+
+        <div class="mb-3">
+            <label asp-for="RoomNumber" class="form-label"></label>
+            <input asp-for="RoomNumber" class="form-control" />
+            <span asp-validation-for="RoomNumber" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="RoomTypeId" class="form-label">Room Type</label>
+            <select asp-for="RoomTypeId"
+                    asp-items="ViewBag.RoomTypes"
+                    class="form-select">
+                <option value="">Select Room Type</option>
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="FloorNumber" class="form-label"></label>
+            <input asp-for="FloorNumber" class="form-control" />
+        </div>
+        <div class="mb-3">
+            <label asp-for="PricePerNight" class="form-label">
+                Price Per Night (₹)
+            </label>
+
+            <input asp-for="PricePerNight"
+                   type="number"
+                   step="0.01"
+                   min="0.01"
+                   class="form-control"
+                   placeholder="Enter room price" />
+
+            <span asp-validation-for="PricePerNight"
+                  class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Description" class="form-label"></label>
+            <textarea asp-for="Description" class="form-control"></textarea>
+        </div>
+
+        <div class="form-check mb-3">
+            <input asp-for="IsAvailable" class="form-check-input" />
+            <label asp-for="IsAvailable" class="form-check-label">
+                Available
+            </label>
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+            Update Room
+        </button>
+
+        <a asp-action="Index" class="btn btn-secondary">
+            Back
+        </a>
+
+    </form>
+</div>

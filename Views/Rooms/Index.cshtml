@@ -1,0 +1,101 @@
+﻿@model IEnumerable<HotelBookingSystem.Models.Room>
+
+@{
+    ViewData["Title"] = "All Rooms";
+}
+
+<div class="container mt-4">
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["Success"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            @TempData["Error"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Hotel Rooms</h2>
+
+        <a asp-controller="Rooms"
+           asp-action="Create"
+           class="btn btn-primary">
+            + Create New Room
+        </a>
+    </div>
+
+    <div class="row">
+
+        @foreach (var room in Model)
+        {
+            <div class="col-md-4 mb-4">
+
+                <div class="card shadow-sm h-100">
+
+                    <div class="card-body">
+
+                        <h4>Room @room.RoomNumber</h4>
+
+                        <p>
+                            <strong>Room Type:</strong>
+                            @room.RoomType?.Name
+                        </p>
+
+                        <p>
+                            <strong>Floor:</strong>
+                            @room.FloorNumber
+                        </p>
+
+                        <p>@room.Description</p>
+
+                        <h5 class="text-success">
+                            ₹@room.PricePerNight.ToString("N2") / Night
+                        </h5>
+
+                        @if (room.IsAvailable)
+                        {
+                            <span class="badge bg-success">Available</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-danger">Not Available</span>
+                        }
+
+                        <hr />
+
+                        <div class="d-flex gap-2">
+
+                            <a asp-controller="Rooms"
+                               asp-action="Edit"
+                               asp-route-id="@room.RoomId"
+                               class="btn btn-warning btn-sm">
+                                Edit
+                            </a>
+
+                            <a asp-controller="Rooms"
+                               asp-action="Delete"
+                               asp-route-id="@room.RoomId"
+                               class="btn btn-danger btn-sm">
+                                Delete
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+        }
+
+    </div>
+
+</div>

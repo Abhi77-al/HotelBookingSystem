@@ -1,0 +1,44 @@
+﻿@model IEnumerable<HotelBookingSystem.Models.RoomType>
+
+@{
+    ViewData["Title"] = "Room Types";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4">Hotel Room Types</h2>
+
+    <div class="row">
+        @foreach (var room in Model)
+        {
+            <div class="col-md-4 mb-4">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body">
+                        <h4 class="card-title">@room.Name</h4>
+
+                        <p class="card-text">
+                            @room.Description
+                        </p>
+
+                        <p>
+                            <strong>Capacity:</strong>
+                            @room.Capacity Guests
+                        </p>
+
+                        <h5 class="text-success">
+                            ₹@room.BasePricePerNight / Night
+                        </h5>
+
+                        @if (room.IsActive)
+                        {
+                            <span class="badge bg-success">Active</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-danger">Inactive</span>
+                        }
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

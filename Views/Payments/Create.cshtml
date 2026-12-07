@@ -1,0 +1,111 @@
+﻿@model HotelBookingSystem.Models.Payment
+
+@{
+    ViewData["Title"] = "Create Payment";
+}
+
+<div class="container mt-4">
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white">
+            <h3 class="mb-0">Create New Payment</h3>
+        </div>
+
+        <div class="card-body">
+            <form asp-action="Create" method="post">
+
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger"></div>
+
+                <div class="mb-3">
+                    <label asp-for="BookingId" class="form-label">
+                        Select Booking
+                    </label>
+
+                    <select asp-for="BookingId"
+                            asp-items="ViewBag.Bookings"
+                            class="form-select">
+                        <option value="">Select Booking</option>
+                    </select>
+
+                    <span asp-validation-for="BookingId"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Amount" class="form-label">
+                        Payment Amount
+                    </label>
+
+                    <input asp-for="Amount"
+                           class="form-control"
+                           placeholder="Enter payment amount" />
+
+                    <span asp-validation-for="Amount"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="PaymentMethod" class="form-label">
+                        Payment Method
+                    </label>
+
+                    <select asp-for="PaymentMethod"
+                            class="form-select">
+                        <option value="">Select Payment Method</option>
+                        <option value="UPI">UPI</option>
+                        <option value="Card">Card</option>
+                        <option value="Cash">Cash</option>
+                        <option value="Net Banking">Net Banking</option>
+                    </select>
+
+                    <span asp-validation-for="PaymentMethod"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="TransactionId" class="form-label">
+                        Transaction ID
+                    </label>
+
+                    <input asp-for="TransactionId"
+                           class="form-control"
+                           placeholder="Enter transaction ID" />
+
+                    <span asp-validation-for="TransactionId"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="PaymentStatus" class="form-label">
+                        Payment Status
+                    </label>
+
+                    <select asp-for="PaymentStatus"
+                            class="form-select">
+                        <option value="Pending">Pending</option>
+                        <option value="Paid">Paid</option>
+                        <option value="Failed">Failed</option>
+                    </select>
+
+                    <span asp-validation-for="PaymentStatus"
+                          class="text-danger"></span>
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    Save Payment
+                </button>
+
+                <a asp-action="Index" class="btn btn-secondary">
+                    Back
+                </a>
+
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
